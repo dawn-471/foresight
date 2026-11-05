@@ -224,6 +224,26 @@ Windows SQLite + WAL should not live in a roaming profile. New installs use
 kept rather than silently moved. Back it up and set `memoryRoot` explicitly if
 you want to relocate it.
 
+## Privacy and data handling
+
+- **Local-first storage.** Memories, `SOUL.md` / `IMPORTANT.md`,
+  `policy.yaml`, and the SQLite database (including `-wal` / `-shm`) live under
+  your `memoryRoot`. ForeSight has no telemetry, analytics, or cloud sync.
+- **No bundled data or credentials.** The repository and published tarball
+  contain code, templates, tests, and synthetic evaluation fixtures only. API
+  keys are read from environment variables or your local `.env` (gitignored);
+  they are never written to the database or shipped in the package.
+- **Network calls are explicit.** Outbound requests are limited to the
+  embedding endpoint and the optional LLM endpoint you configure. The HTTP
+  server is disabled by default, binds to loopback, and requires
+  `X-ForeSight-Token` (plus optional per-peer tokens).
+- **You control retention.** Soft-deleted memories remain recoverable until
+  purged; `memory_delete` and the root-only HTTP purge remove them. Uninstalling
+  does not delete your data directory — remove it explicitly for a hard purge.
+- **Public-repo hygiene.** Internal-only notes and machine-specific paths are
+  not part of the public history; evaluation artifacts use relative paths where
+  possible.
+
 ## Runtime behavior
 
 - **Ingestion**: at `turn/end` the observer writes the transcript and sends each

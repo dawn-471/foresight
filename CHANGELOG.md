@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Repository
+
+- Removed internal-only documentation from the public repository and its
+  history, and replaced machine-specific paths in committed docs/artifacts with
+  placeholders or relative paths. No runtime behavior changed.
+- Added privacy and data-handling sections to both READMEs; the eval scorer now
+  records trace paths relative to the repository root.
+
 ## 0.2.2 — 2026-10-28
 
 ### Fixed

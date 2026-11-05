@@ -17,6 +17,15 @@ import { fileURLToPath } from 'node:url'
 import { sir, loadTraces } from './lib/trace.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
+const ROOT = path.resolve(HERE, '..')
+
+function displayPath(file) {
+  const absolute = path.resolve(file)
+  const relative = path.relative(ROOT, absolute)
+  return relative && !relative.startsWith('..') && !path.isAbsolute(relative)
+    ? relative.split(path.sep).join('/')
+    : file
+}
 
 function percentile(sorted, q) {
   if (sorted.length === 0) return null
@@ -191,7 +200,7 @@ async function main(argv) {
   const out = opt('--out') ?? path.join(HERE, 'results', 'summary.json')
   const md = opt('--md') ?? path.join(HERE, 'results', 'summary.md')
   fs.mkdirSync(path.dirname(out), { recursive: true })
-  fs.writeFileSync(out, JSON.stringify({ generated_at: new Date().toISOString(), traces: traceFiles, summary, pairs }, null, 2) + '\n')
+  fs.writeFileSync(out, JSON.stringify({ generated_at: new Date().toISOString(), traces: traceFiles.map(displayPath), summary, pairs }, null, 2) + '\n')
   fs.writeFileSync(md, markdown(summary, pairs))
   fs.writeFileSync(path.join(path.dirname(md), 'review_sample.md'), reviewSample(traces, 10))
   console.log(`✔ summary: ${out}`)

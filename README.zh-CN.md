@@ -151,6 +151,14 @@ bundle/config 变更可热加载，但 `lib/*.js` 的代码变更需要重启 ds
 
 Windows 上 SQLite + WAL 不适合放在漫游配置目录。新安装使用 `%LOCALAPPDATA%`；检测到旧 `%APPDATA%/foresight` 时会继续沿用而不是静默迁移。需要移动时请先备份并显式设置 `memoryRoot`。
 
+## 隐私与数据处理
+
+- **本地优先存储。** 记忆、`SOUL.md` / `IMPORTANT.md`、`policy.yaml` 与 SQLite 数据库（含 `-wal` / `-shm`）都位于你配置的 `memoryRoot` 下。ForeSight 不做遥测、统计上报或云同步。
+- **仓库不包含用户数据或凭据。** 仓库与发布 tarball 仅包含代码、模板、测试与合成评测数据；API key 只从环境变量或本地 `.env`（已 gitignore）读取，不会写入数据库，也不会打进安装包。
+- **网络调用显式可控。** 出站请求仅限你配置的 embedding 端点与可选的 LLM 端点。HTTP server 默认关闭，只监听回环地址，并要求 `X-ForeSight-Token`（可选的 per-peer token）。
+- **保留期由你控制。** 软删除的记忆在硬清除前仍可恢复；`memory_delete` 与仅 root 可用的 HTTP purge 会真正删除。卸载不会删除数据目录——需要彻底清除时请显式删除。
+- **公开仓库卫生。** 仅内部使用的笔记与本机路径不进入公开历史；仓库内的评测产物尽量使用相对路径。
+
 ## 运行时行为
 
 - **摄入**：`turn/end` 时观察器写入对话记录，并把每条 user/assistant 消息送进同一个写入门：重要度、分类、向量、精确去重、冲突消解。门控失败只记日志，不阻塞会话；derive 每 `derive.every_n_turns` 轮触发（会话 flush 时也会补跑）。
