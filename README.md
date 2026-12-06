@@ -20,6 +20,14 @@ nudge, prospective review, prediction verification, uncertain fallback for
 unclassifiable content, and conflict resolution by evidence with a single
 conservative/aggressive knob (β).
 
+## What's new in 0.2.3
+
+- **Repository privacy hardening**: internal-only documentation is removed from
+  the public repository and its history, and machine-specific paths in committed
+  docs and artifacts are replaced with placeholders or repository-relative
+  paths. Both READMEs gained privacy and data-handling sections. No runtime
+  behavior changed.
+
 ## What's new in 0.2.2
 
 - **dsh session compatibility**: nudge reminders now use an identified message
@@ -139,21 +147,21 @@ inject / nudge / observer / server) are inserted automatically.
 From [Releases](https://github.com/dawn-471/foresight/releases):
 
 ```bash
-curl -LO https://github.com/dawn-471/foresight/releases/download/v0.2.2/foresight-memory-0.2.2.tgz
+curl -LO https://github.com/dawn-471/foresight/releases/download/v0.2.3/foresight-memory-0.2.3.tgz
 ```
 
 Windows PowerShell:
 
 ```powershell
 Invoke-WebRequest `
-  -Uri https://github.com/dawn-471/foresight/releases/download/v0.2.2/foresight-memory-0.2.2.tgz `
-  -OutFile foresight-memory-0.2.2.tgz
+  -Uri https://github.com/dawn-471/foresight/releases/download/v0.2.3/foresight-memory-0.2.3.tgz `
+  -OutFile foresight-memory-0.2.3.tgz
 ```
 
 ### 2. Add it to a dsh profile
 
 ```bash
-dsh plugin --profile <name> add "file:/absolute/path/to/foresight-memory-0.2.2.tgz"
+dsh plugin --profile <name> add "file:/absolute/path/to/foresight-memory-0.2.3.tgz"
 ```
 
 Do not add the six entries manually: `package.json` ships `dsh.bundle.patch`.

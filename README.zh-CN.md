@@ -13,6 +13,10 @@
 
 每条记忆都携带显式的时间语义——语言学的*体*（aspect：进行体 / 完成体 / 未然体 / 恒常体 / 不确定兜底）与*锚*（anchor：时点 / 区间 / 开放 / 无关）配对。框架机械地执行生命周期：锚到期衰减、TTL 兜底、续期提醒（nudge）、先行体审查、预测到期自动判定，以及基于证据的冲突消解，全部由单一保守/激进系数 β 控制。
 
+## 0.2.3 更新
+
+- **仓库隐私加固**：从公开仓库及其历史中移除仅内部使用的文档；提交进仓的文档与产物里的本机路径改为占位符或仓库相对路径；两份 README 增加隐私与数据处理说明。运行时行为不变。
+
 ## 0.2.2 更新
 
 - **dsh 会话兼容**：nudge 提醒改为带 `id`、使用 producer-owned source kind 的消息，当前 dsh 的会话编码器可以正常持久化，重启后会话也能正常恢复。原地升级即可，无需迁移数据。
@@ -79,21 +83,21 @@ npm 发布尚未完成；当前支持的安装方式是 GitHub Release tarball�
 从 [Releases](https://github.com/dawn-471/foresight/releases) 下载：
 
 ```bash
-curl -LO https://github.com/dawn-471/foresight/releases/download/v0.2.2/foresight-memory-0.2.2.tgz
+curl -LO https://github.com/dawn-471/foresight/releases/download/v0.2.3/foresight-memory-0.2.3.tgz
 ```
 
 Windows PowerShell：
 
 ```powershell
 Invoke-WebRequest `
-  -Uri https://github.com/dawn-471/foresight/releases/download/v0.2.2/foresight-memory-0.2.2.tgz `
-  -OutFile foresight-memory-0.2.2.tgz
+  -Uri https://github.com/dawn-471/foresight/releases/download/v0.2.3/foresight-memory-0.2.3.tgz `
+  -OutFile foresight-memory-0.2.3.tgz
 ```
 
 ### 2. 安装到 dsh profile
 
 ```bash
-dsh plugin --profile <name> add "file:/绝对路径/foresight-memory-0.2.2.tgz"
+dsh plugin --profile <name> add "file:/绝对路径/foresight-memory-0.2.3.tgz"
 ```
 
 不要手工重复添加六个条目：`package.json` 自带 `dsh.bundle.patch`。需要自定义数据目录时，只在 profile 级 `cordis.patch.yml` 覆盖 core：
