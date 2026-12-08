@@ -138,11 +138,30 @@ A few design choices worth noting:
 
 ## Installation (dsh profile)
 
-The GitHub Release tarball is the supported install path while npm publication
-is pending. The bundle patch is included, so the six entries (core / tools /
-inject / nudge / observer / server) are inserted automatically.
+Three supported paths: npm (recommended), a git URL, or the release tarball.
+The bundle patch is included, so the six entries (core / tools / inject /
+nudge / observer / server) are inserted automatically.
 
-### 1. Download the release tarball
+### 1. Install from npm
+
+```bash
+npm install @foresight/memory
+# or add it to a dsh profile straight from the registry:
+dsh plugin --profile <name> add @foresight/memory
+```
+
+### 2. Install from a git URL
+
+```bash
+# npm resolves git+https through ssh for GitHub hosts, so this form needs a
+# GitHub SSH key on the machine:
+npm install git+https://github.com/dawn-471/foresight.git
+
+# No SSH key? Install the branch archive instead (plain HTTPS, no git):
+npm install https://github.com/dawn-471/foresight/archive/refs/heads/main.tar.gz
+```
+
+### 3. Download the release tarball
 
 From [Releases](https://github.com/dawn-471/foresight/releases):
 
@@ -158,7 +177,7 @@ Invoke-WebRequest `
   -OutFile foresight-memory-0.2.3.tgz
 ```
 
-### 2. Add it to a dsh profile
+Then add it to a dsh profile:
 
 ```bash
 dsh plugin --profile <name> add "file:/absolute/path/to/foresight-memory-0.2.3.tgz"
