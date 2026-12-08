@@ -152,14 +152,19 @@ dsh plugin --profile <name> add @foresight/memory
 
 ### 2. Install from a git URL
 
-```bash
-# npm resolves git+https through ssh for GitHub hosts, so this form needs a
-# GitHub SSH key on the machine:
-npm install git+https://github.com/dawn-471/foresight.git
+`lib/` is built, not committed, so a git install runs the package's `prepare`
+(TypeScript) and needs a build toolchain plus a GitHub SSH key — npm resolves
+`git+https` for GitHub through ssh:
 
-# No SSH key? Install the branch archive instead (plain HTTPS, no git):
-npm install https://github.com/dawn-471/foresight/archive/refs/heads/main.tar.gz
+```bash
+npm install git+https://github.com/dawn-471/foresight.git
+# npm 11 may block lifecycle scripts; approve the build once:
+npm install-scripts approve @foresight/memory
 ```
+
+Do not use a source archive (`…/archive/refs/heads/main.tar.gz`) as a
+substitute: it ships no `lib/` and npm does not run `prepare` for remote
+tarballs. Use the npm package or the prebuilt release tarball below.
 
 ### 3. Download the release tarball
 
